@@ -1019,6 +1019,20 @@ html #iio-art .iio-art-body blockquote::before,html #iio-art .iio-art-body block
 .ip-faculty-info a.ip-fac-mail{font-size:12.5px;color:#888;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:color .2s;}
 .ip-faculty-info a.ip-fac-mail:hover{color:var(--gold-dk);}
 .ip-faculty-info a.ip-fac-mail i{color:var(--gold);}
+@media(max-width:768px){
+  /* Catedraticos: deslizamiento horizontal con snap en vez de apilar
+     cada tarjeta a todo lo ancho (mucho scroll vertical) */
+  .ip-faculty-grid{
+    display:flex;grid-template-columns:unset;
+    overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;
+    margin:0 -32px;padding:4px 32px 20px;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none;
+  }
+  .ip-faculty-grid::-webkit-scrollbar{display:none;}
+  .ip-faculty-grid .ip-faculty-card{
+    scroll-snap-align:start;flex:0 0 62%;min-width:62%;
+  }
+}
 /* ─── CTA ─── */
 .ip-cta{position:relative;overflow:hidden;background:linear-gradient(120deg,var(--dark),#7a5f00,var(--dark));background-size:200% 200%;animation:ipGradientShift 8s ease infinite;padding:56px 32px;text-align:center;}
 @keyframes ipGradientShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}

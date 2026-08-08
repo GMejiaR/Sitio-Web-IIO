@@ -1286,13 +1286,31 @@ html #iio-art .iio-art-body blockquote::before,html #iio-art .iio-art-body block
   .iio-programs-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 768px) {
-  .iio-programs-grid { grid-template-columns: 1fr; }
+  /* Programas: en vez de apilar 6 tarjetas completas (mucho scroll),
+     deslizamiento horizontal con snap, como en apps nativas */
+  .iio-programs-grid {
+    display: flex;
+    grid-template-columns: unset;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 16px;
+    margin: 0 -30px;
+    padding: 4px 30px 20px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .iio-programs-grid::-webkit-scrollbar { display: none; }
+  .iio-programs-grid .iio-program-card {
+    scroll-snap-align: start;
+    flex: 0 0 78%;
+    min-width: 78%;
+  }
   .iio-about-inner { flex-direction: column; }
   .iio-about-badge { position: static; margin-top: 18px; display: inline-block; }
   .iio-stat-number { font-size: 32px; }
   .iio-section-header h2, .iio-cta-section h2 { font-size: 26px; }
   .iio-about-text h2 { font-size: 24px; }
-  .iio-stats-grid { gap: 24px; }
+  .iio-stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 16px; }
 }
 </style>
 

@@ -1544,7 +1544,25 @@ html #iio-art .iio-art-body blockquote::before,html #iio-art .iio-art-body block
 
 @media(max-width:768px){
   .iio-pr-stats-grid { grid-template-columns: repeat(2,1fr); }
-  .iio-pr-grid { grid-template-columns: 1fr; }
+  /* Maestrias/Postgrados: deslizamiento horizontal con snap en vez de
+     apilar cada tarjeta a todo lo ancho (mucho scroll vertical) */
+  .iio-pr-grid {
+    display: flex;
+    grid-template-columns: unset;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 18px;
+    margin: 0 -32px;
+    padding: 4px 32px 20px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .iio-pr-grid::-webkit-scrollbar { display: none; }
+  .iio-pr-grid .iio-pr-card {
+    scroll-snap-align: start;
+    flex: 0 0 84%;
+    min-width: 84%;
+  }
   .iio-pr-doc-grid { grid-template-columns: 1fr 1fr; }
   .iio-pr-header h2 { font-size: 26px; }
 }
