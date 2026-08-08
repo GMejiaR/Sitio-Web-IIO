@@ -977,7 +977,29 @@ html #iio-art .iio-art-body blockquote::before,html #iio-art .iio-art-body block
                             </div>
                 </div>
             </div>
-        
+
+    		<style>
+    		@media(max-width:768px){
+    		  /* Catedraticos: deslizamiento horizontal con snap en vez de apilar
+    		     cada tarjeta a todo lo ancho (mucho scroll vertical) */
+    		  .elementor-element-29d16f53 > .elementor-container,
+    		  .elementor-element-2f647df > .elementor-container,
+    		  .elementor-element-bc11595 > .elementor-container{
+    		    display:flex !important;flex-wrap:nowrap !important;
+    		    overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;
+    		    margin:0 -20px;padding:4px 20px 20px;
+    		    -webkit-overflow-scrolling:touch;scrollbar-width:none;
+    		  }
+    		  .elementor-element-29d16f53 > .elementor-container::-webkit-scrollbar,
+    		  .elementor-element-2f647df > .elementor-container::-webkit-scrollbar,
+    		  .elementor-element-bc11595 > .elementor-container::-webkit-scrollbar{display:none;}
+    		  .elementor-element-29d16f53 > .elementor-container > .elementor-column,
+    		  .elementor-element-2f647df > .elementor-container > .elementor-column,
+    		  .elementor-element-bc11595 > .elementor-container > .elementor-column{
+    		    scroll-snap-align:start;width:72% !important;flex:0 0 72% !important;min-width:72%;
+    		  }
+    		}
+    		</style>
     		<div data-elementor-type="wp-page" data-elementor-id="6159" class="elementor elementor-6159">
 									<section class="elementor-section elementor-top-section elementor-element elementor-element-29d16f53 elementor-hidden-tablet ot-traditional elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="29d16f53" data-element_type="section">
 						<div class="elementor-container elementor-column-gap-default">

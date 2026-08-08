@@ -1005,6 +1005,21 @@ html #iio-art .iio-art-body blockquote::before,html #iio-art .iio-art-body block
 .ip-salary-card .ip-sal-num{font-family:'Montserrat',sans-serif;font-size:28px;font-weight:900;color:var(--gold);}
 .ip-salary-card .ip-sal-lbl{font-size:12px;color:#666;margin-top:6px;}
 .ip-faculty-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:24px;}
+@media(max-width:768px){
+  /* Equipo Docente: deslizamiento horizontal con snap en vez de apilar
+     cada tarjeta a todo lo ancho (mucho scroll vertical) */
+  .ip-faculty-grid{
+    display:flex;grid-template-columns:unset;
+    overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;
+    margin:0 -32px;padding:4px 32px 20px;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none;
+  }
+  .ip-faculty-grid::-webkit-scrollbar{display:none;}
+  .ip-faculty-grid .ip-faculty-card{
+    scroll-snap-align:start;flex:0 0 62%;min-width:62%;
+  }
+}
+
 .ip-faculty-card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 4px 20px rgba(28,20,0,.08);transition:transform .2s;}
 .ip-faculty-card:hover{transform:translateY(-4px);}
 .ip-faculty-avatar{width:100%;height:120px;background:linear-gradient(135deg,var(--dark) 0%,#3a2d00 100%);display:flex;align-items:center;justify-content:center;}

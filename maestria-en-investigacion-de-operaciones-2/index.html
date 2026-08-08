@@ -985,6 +985,21 @@ html #iio-art .iio-art-body blockquote::before,html #iio-art .iio-art-body block
 .ip-courses li{display:flex;align-items:flex-start;gap:10px;background:#fff;border:1px solid #e8dfa0;padding:10px 14px;border-radius:6px;font-size:13px;color:#333;line-height:1.4;}
 .ip-courses li::before{content:'▸';color:var(--gold);font-size:14px;flex-shrink:0;margin-top:1px;}
 .ip-faculty-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:24px;}
+@media(max-width:768px){
+  /* Equipo Docente: deslizamiento horizontal con snap en vez de apilar
+     cada tarjeta a todo lo ancho (mucho scroll vertical) */
+  .ip-faculty-grid{
+    display:flex;grid-template-columns:unset;
+    overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;
+    margin:0 -32px;padding:4px 32px 20px;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none;
+  }
+  .ip-faculty-grid::-webkit-scrollbar{display:none;}
+  .ip-faculty-grid .ip-faculty-card{
+    scroll-snap-align:start;flex:0 0 62%;min-width:62%;
+  }
+}
+
 .ip-faculty-card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 4px 20px rgba(28,20,0,.08);transition:transform .2s;}
 .ip-faculty-card:hover{transform:translateY(-4px);}
 .ip-faculty-avatar{width:100%;height:120px;background:linear-gradient(135deg,var(--dark) 0%,#3a2d00 100%);display:flex;align-items:center;justify-content:center;}
